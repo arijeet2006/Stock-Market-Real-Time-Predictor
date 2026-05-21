@@ -27,21 +27,27 @@ An end-to-end Machine Learning web dashboard designed to forecast short-term mar
 ### 1. Data Collection & Preprocessing
 Raw structural market records (Open, High, Low, Close, Volume) are ingested sequentially. Features are transformed into statistical representations of market state via custom rolling window vector operations:
 
-$$\text{RSI} = 100 - \left( \frac{100}{1 + \frac{\text{EMA}(\text{U}, 14)}{\text{EMA}(\text{D}, 14)}} \right)$$
+$$
+\text{RSI} = 100 - \left( \frac{100}{1 + \frac{\text{EMA(U, 14)}}{\text{EMA(D, 14)}}} \right)
+$$
 
 ### 2. Dimensionality Reduction (PCA)
 To guard against the curse of dimensionality and structural overfitting, standard scaling is enforced followed by an orthogonal transformation:
 
-$$X_{\text{scaled}} \xrightarrow{\text{PCA}} X_{\text{principal\_components}}$$
+$$
+X_{\text{scaled}} \xrightarrow{\text{PCA}} X_{\text{principal-components}}
+$$
 
 ### 3. Classification Engine
 The operational predictions map asset returns into localized classifications over a look-ahead horizon ($t + 5$ days) based on an alpha threshold ($\alpha = 2\%$):
 
-$$\text{Signal} = \begin{cases} 
-      1 & \text{if } \Delta_{\%}\text{Price} > +2\% \quad \text{(BUY)} \\
-     -1 & \text{if } \Delta_{\%}\text{Price} < -2\% \quad \text{(SELL)} \\
+$$
+\text{Signal} = \begin{cases} 
+      1 & \text{if } \Delta\% \text{ Price} > +2\% \quad \text{(BUY)} \\
+     -1 & \text{if } \Delta\% \text{ Price} < -2\% \quad \text{(SELL)} \\
       0 & \text{otherwise} \quad \quad \quad \text{(HOLD)}
-   \end{cases}$$
+   \end{cases}
+$$
 
 ---
 
