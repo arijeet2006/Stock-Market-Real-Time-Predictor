@@ -42,11 +42,13 @@ $$
 The operational predictions map asset returns into localized classifications over a look-ahead horizon ($t + 5$ days) based on an alpha threshold ($\alpha = 2\%$):
 
 $$
+\begin{aligned}
 \text{Signal} = \begin{cases} 
       1 & \text{if } \Delta\% \text{ Price} > +2\% \quad \text{(BUY)} \\
      -1 & \text{if } \Delta\% \text{ Price} < -2\% \quad \text{(SELL)} \\
       0 & \text{otherwise} \quad \quad \quad \text{(HOLD)}
    \end{cases}
+\end{aligned}
 $$
 
 ---
